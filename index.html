@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharun Shetty · Marketing Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --honey:#FDD661;
+    --honey-deep:#963B25;
+    --espresso:#521C26;
+    --espresso-soft:#7A3B41;
+    --cream:#FFF8E9;
+    --card:#FFFFFF;
+    --line:rgba(82,28,38,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:transparent;
+    color:var(--espresso);
+    font-family:'Outfit',sans-serif;
+    font-weight:300;
+    line-height:1.65;
+  }
+  ::selection{background:var(--honey);color:var(--espresso);}
+  h1,h2,h3{font-family:'Libre Caslon Display',serif;font-weight:500;}
+  em{font-style:italic;color:var(--honey-deep);}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 36px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+  a{color:inherit;text-decoration:none;}
+
+  .hexicon{
+    display:inline-block;width:14px;height:16px;background:var(--honey-deep);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    flex-shrink:0;
+  }
+
+  /* tessellated honeycomb background — actual hexagon outlines, clearly visible */
+  .hex-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-color:var(--cream);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='194' viewBox='0 0 112 194'%3E%3Cg fill='none' stroke='%23963B25' stroke-width='1.4' stroke-opacity='0.38'%3E%3Cpath d='M28 0 L84 0 L112 48.5 L84 97 L28 97 L0 48.5 Z'/%3E%3Cpath d='M28 97 L84 97 L112 145.5 L84 194 L28 194 L0 145.5 Z'/%3E%3Cpath d='M84 0 L140 0 L168 48.5 L140 97 L84 97 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:112px 194px;
+  }
+  .hex-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,248,233,0.55) 0%, rgba(255,248,233,0.78) 100%);
+  }
+
+  /* hex badge used for numbers/markers throughout */
+  .hex-badge{
+    width:46px;height:53px;flex-shrink:0;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    background:var(--card);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Libre Caslon Display',serif;font-style:italic;color:var(--honey-deep);font-size:17px;
+  }
+  .hex-badge.filled{background:var(--honey);color:var(--espresso);border:none;font-style:normal;font-weight:600;}
+  .hex-badge.dark{background:var(--espresso);color:var(--honey);border:none;font-style:normal;font-weight:600;}
+  .hex-badge.lg{width:76px;height:88px;font-size:28px;}
+
+  /* hex divider between sections */
+  .hex-divider{display:flex;justify-content:center;gap:7px;padding:0 0 6px;}
+  .hex-divider span{
+    width:11px;height:13px;background:var(--honey);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    opacity:0.55;
+  }
+  .hex-divider span:nth-child(2){opacity:0.85;}
+  .hex-divider span:nth-child(3){opacity:1;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:90;background:rgba(255,248,233,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{font-family:'Libre Caslon Display',serif;font-weight:600;font-size:19px;display:flex;align-items:center;gap:9px;}
+  .nav-links{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--espresso-soft);}
+  .nav-links a:hover{color:var(--honey-deep);}
+  .nav-cta{background:var(--espresso);color:var(--cream);padding:10px 22px;border-radius:100px;font-size:13.5px;font-weight:500;}
+  .nav-cta:hover{background:var(--honey-deep);}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none;}}
+
+  /* HERO */
+  .hero{padding:100px 0 80px;position:relative;overflow:hidden;}
+  .hero::before{
+    content:"";position:absolute;top:-160px;right:-160px;width:480px;height:480px;
+    background:radial-gradient(circle,rgba(232,165,60,0.22) 0%,transparent 70%);pointer-events:none;
+  }
+  .eyebrow{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--honey-deep);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .hero h1{font-size:clamp(40px,6.2vw,70px);line-height:1.05;max-width:780px;position:relative;z-index:1;}
+  .hero p.lede{margin-top:26px;max-width:560px;font-size:18px;color:var(--espresso-soft);position:relative;z-index:1;}
+  .hero-cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:1;}
+  .btn{padding:14px 28px;border-radius:100px;font-size:14px;font-weight:500;}
+  .btn.solid{background:var(--espresso);color:var(--cream);}
+  .btn.solid:hover{background:var(--honey-deep);}
+  .btn.ghost{border:1px solid var(--espresso);}
+  .btn.ghost:hover{background:var(--espresso);color:var(--cream);}
+
+  .stat-row{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);position:relative;z-index:1;}
+  .stat-row div{padding:36px 24px 0 0;border-right:1px solid var(--line);}
+  .stat-row div:last-child{border-right:none;}
+  .stat-row .num{display:flex;align-items:center;gap:8px;font-family:'Libre Caslon Display',serif;font-size:clamp(24px,2.8vw,34px);color:var(--espresso);}
+  .stat-row .lbl{font-size:14.5px;color:var(--espresso-soft);margin-top:6px;}
+  @media(max-width:760px){.stat-row{grid-template-columns:1fr 1fr;}.stat-row div{border-bottom:1px solid var(--line);padding-bottom:20px;}}
+
+  /* SECTIONS */
+  .section{padding:104px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:54px;max-width:660px;}
+  .kicker{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--honey-deep);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:9px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;}
+  .section-head p{margin-top:16px;color:var(--espresso-soft);font-size:16px;}
+
+  /* PROJECTS */
+  .proj-grid{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .proj-card{
+    background:var(--card);padding:48px;display:grid;grid-template-columns:60px 1.1fr 1fr;gap:36px;
+  }
+  .proj-num{font-family:'Libre Caslon Display',serif;font-style:italic;color:var(--honey-deep);font-size:24px;}
+  .proj-tag{display:inline-block;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--honey-deep);border:1px solid rgba(200,134,42,0.4);padding:5px 12px;border-radius:100px;margin-bottom:16px;}
+  .proj-card h3{font-size:25px;margin-bottom:6px;}
+  .proj-card .role{font-size:13px;color:var(--espresso-soft);margin-bottom:16px;}
+  .proj-card .summary{font-size:15px;color:var(--espresso-soft);}
+  .proj-metrics{display:flex;flex-direction:column;gap:18px;border-left:1px solid var(--line);padding-left:32px;}
+  .proj-metric .num{font-family:'Libre Caslon Display',serif;font-size:26px;color:var(--honey-deep);}
+  .proj-metric .lbl{font-size:14.5px;color:var(--espresso-soft);margin-top:4px;}
+  @media(max-width:900px){
+    .proj-card{grid-template-columns:1fr;gap:18px;}
+    .proj-metrics{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:18px;flex-direction:row;flex-wrap:wrap;}
+    .proj-metric{min-width:130px;}
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .role-list{display:flex;flex-direction:column;}
+  .role-card{display:grid;grid-template-columns:46px 1fr 1.3fr;gap:28px;padding:32px 0;border-top:1px solid var(--line);align-items:start;}
+  .role-card:last-child{border-bottom:1px solid var(--line);}
+  .role-card h3{font-size:19px;margin-bottom:4px;}
+  .role-card .org{font-size:13px;color:var(--honey-deep);font-weight:600;}
+  .role-card .when{font-size:14.5px;color:var(--espresso-soft);margin-top:4px;}
+  .role-card ul{list-style:none;}
+  .role-card li{position:relative;padding-left:16px;margin-bottom:9px;font-size:14.5px;color:var(--espresso-soft);}
+  .role-card li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--honey-deep);}
+  @media(max-width:820px){.role-card{grid-template-columns:1fr;gap:10px;}}
+
+  /* APPROACH — honeycomb system diagram */
+  .comb-diagram{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:20px auto 0;max-width:760px;
+  }
+  .comb-row{display:flex;gap:14px;}
+  .comb-row.offset{margin-top:-22px;}
+  .comb-cell{
+    width:172px;min-height:172px;
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    background:var(--card);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:34px 26px;transition:background .2s ease, transform .2s ease;
+  }
+  .comb-cell:hover{background:var(--honey);transform:translateY(-4px);}
+  .comb-cell .ci{font-family:'Libre Caslon Display',serif;font-style:italic;color:var(--honey-deep);font-size:13px;margin-bottom:10px;}
+  .comb-cell h3{font-size:15.5px;margin-bottom:8px;line-height:1.2;}
+  .comb-cell p{font-size:13.5px;color:var(--espresso-soft);line-height:1.45;}
+  .comb-center{
+    background:var(--espresso);color:var(--cream);
+  }
+  .comb-center .ci{color:var(--honey);}
+  .comb-center h3{color:var(--cream);}
+  .comb-center p{color:rgba(255,248,233,0.7);}
+  @media(max-width:820px){
+    .comb-diagram{flex-direction:column;align-items:center;}
+    .comb-row{flex-direction:column;align-items:center;}
+    .comb-row.offset{margin-top:0;}
+    .comb-cell{width:220px;min-height:180px;margin-bottom:-8px;}
+  }
+  .comb-caption{text-align:center;font-size:13px;color:var(--espresso-soft);margin-top:30px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  /* EDU / SKILLS */
+  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+  .about-grid h3{font-size:21px;margin-bottom:6px;}
+  .about-grid .org{color:var(--honey-deep);font-size:13.5px;}
+  .about-grid .meta{font-size:13px;color:var(--espresso-soft);margin-top:4px;}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .tool-tag{border:1px solid var(--line);background:var(--card);font-size:13px;padding:9px 18px;border-radius:100px;color:var(--espresso-soft);}
+
+  /* CONTACT */
+  footer.contact{background:var(--espresso);color:var(--cream);padding:120px 0 50px;position:relative;overflow:hidden;}
+  footer.contact::before{
+    content:"";position:absolute;bottom:-140px;left:-140px;width:420px;height:420px;
+    background:radial-gradient(circle,rgba(232,165,60,0.18) 0%,transparent 70%);
+  }
+  footer.contact .wrap{position:relative;z-index:1;}
+  footer.contact .kicker{color:var(--honey);}
+  footer.contact h2{color:var(--cream);font-size:clamp(30px,4.8vw,54px);max-width:700px;margin-bottom:22px;}
+  footer.contact p.lede{color:rgba(255,248,233,0.7);max-width:500px;font-size:17px;margin-bottom:42px;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:32px;margin-bottom:60px;}
+  .contact-links a{font-size:15px;border-bottom:1px solid rgba(255,248,233,0.3);padding-bottom:4px;}
+  .contact-links a:hover{color:var(--honey);border-color:var(--honey);}
+  .copyright{border-top:1px solid rgba(255,248,233,0.15);padding-top:24px;font-size:14.5px;color:rgba(255,248,233,0.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+<div class="hex-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="hexicon"></span>Sharun Shetty</div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#approach">Approach</a>
+      <a class="nav-cta" href="mailto:sharunshettys@gmail.com">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="hexicon"></span>Marketing Director · GTM &amp; Positioning</div>
+    <h1>Every campaign is one cell in a larger <em>system</em>.</h1>
+    <p class="lede">I'm Sharun Shetty. For 10+ years I've built GTM functions from zero across four B2B startups — strategy, messaging, campaigns, and pipeline designed to interlock, not operate in isolation.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#projects">See the work</a>
+      <a class="btn ghost" href="mailto:sharunshettys@gmail.com">Get in touch</a>
+    </div>
+
+    <div class="stat-row">
+      <div><div class="num"><span class="hex-badge filled" style="width:110px;height:127px;font-size:38px;">3</span></div><div class="lbl">Startups scaled from zero</div></div>
+      <div><div class="num"><span class="hex-badge filled" style="width:110px;height:127px;font-size:30px;">30%</span></div><div class="lbl">Lift in sales lead funnel</div></div>
+      <div><div class="num"><span class="hex-badge filled" style="width:110px;height:127px;font-size:30px;">35%</span></div><div class="lbl">Conversion gain</div></div>
+      <div><div class="num"><span class="hex-badge filled" style="width:110px;height:127px;font-size:26px;">500+</span></div><div class="lbl">Community in 6 months</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="hex-divider"><span></span><span></span><span></span></div>
+    <div class="section-head">
+      <div class="kicker"><span class="hexicon"></span>Featured Work</div>
+      <h2>Three startups, <em>scaled from zero</em></h2>
+      <p>The function didn't exist before I built it. Here's what each build actually moved.</p>
+    </div>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="hex-badge filled">i</div>
+        <div>
+          <span class="proj-tag">First Marketing Hire</span>
+          <h3>EnCloudEn</h3>
+          <div class="role">Brand Principal → Head of Marketing · 2018–2022 · Acquired by Quantum, 2022</div>
+          <p class="summary">Joined as the company's first marketing hire with no function, no pipeline, no playbook. Built marketing from scratch across VDI, HCI, and Private Cloud lines and scaled it through to acquisition — then was retained to lead India marketing across three enterprise verticals post-deal.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="proj-metric"><div class="num">$500K</div><div class="lbl">Pipeline built from zero</div></div>
+          <div class="proj-metric"><div class="num">30%</div><div class="lbl">Growth in sales lead funnel</div></div>
+          <div class="proj-metric"><div class="num">Biocon</div><div class="lbl">Enterprise customer landed</div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="hex-badge filled">ii</div>
+        <div>
+          <span class="proj-tag">First Marketing Hire</span>
+          <h3>Corestrat</h3>
+          <div class="role">Head of Marketing &amp; Sales · 2023–2024</div>
+          <p class="summary">Second startup built as the first dedicated marketing leader — strategy, budget, and multi-channel campaigns from the ground up. Narrowed the ICP and tightened messaging to land one of the largest accounts in the company's history, while making culture a deliberate part of the brand story.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="proj-metric"><div class="num">35%</div><div class="lbl">Lead-to-opportunity conversion lift</div></div>
+          <div class="proj-metric"><div class="num">Culture</div><div class="lbl">Promoted as core to the brand</div></div>
+          <div class="proj-metric"><div class="num">Aditya Birla</div><div class="lbl">Largest customer secured</div></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="hex-badge filled">iii</div>
+        <div>
+          <span class="proj-tag">GTM System, Built In-House</span>
+          <h3>Aisepedia</h3>
+          <div class="role">Director of Marketing · 2024–Present</div>
+          <p class="summary">Set up the GTM system end to end and used it to launch a design partner program that shaped the product itself, then ran a beta program that filled fast and converted into the company's marquee customer.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="proj-metric"><div class="num">17+</div><div class="lbl">Design partners shaping the product</div></div>
+          <div class="proj-metric"><div class="num">250+</div><div class="lbl">Beta users in 2 months</div></div>
+          <div class="proj-metric"><div class="num">Cisco</div><div class="lbl">Converted from the beta program</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="hex-divider"><span></span><span></span><span></span></div>
+    <div class="section-head">
+      <div class="kicker"><span class="hexicon"></span>Career Path</div>
+      <h2>Six roles, one throughline</h2>
+    </div>
+
+    <div class="role-list">
+      <div class="role-card">
+        <div class="hex-badge">i</div>
+        <div><h3>Director of Marketing</h3><div class="org">Aisepedia</div><div class="when">2024 – Present</div></div>
+        <ul>
+          <li>Zero to 500+ community members and 20+ active influencer partnerships within the first year.</li>
+          <li>Established Aisepedia as a product marketing environment via Product Marketing Alliance, PMM Camp, and AI for Product Marketing Summit.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="hex-badge">ii</div>
+        <div><h3>Head of Marketing &amp; Sales</h3><div class="org">Corestrat</div><div class="when">2023 – 2024</div></div>
+        <ul>
+          <li>Improved lead-to-opportunity conversion ~35% by narrowing ICP and tightening messaging.</li>
+          <li>Built marketing strategy, budget, and multi-channel campaigns as the first dedicated marketing leader.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="hex-badge">iii</div>
+        <div><h3>Marketing Manager, EU &amp; USA</h3><div class="org">Impelsys</div><div class="when">2022 – 2023</div></div>
+        <ul>
+          <li>Ran demand generation across EU and USA markets.</li>
+          <li>Built region-specific campaign programs establishing Impelsys's first structured marketing presence.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="hex-badge">iv</div>
+        <div><h3>Brand Principal → Head of Marketing</h3><div class="org">EnCloudEn</div><div class="when">2018 – 2022</div></div>
+        <ul>
+          <li>Built the marketing function from scratch, grew sales lead funnel 30% as the first marketing hire.</li>
+          <li>Retained post-acquisition to lead India marketing across three enterprise verticals.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="hex-badge">v</div>
+        <div><h3>Communications Manager</h3><div class="org">Head Held High</div><div class="when">2016 – 2017</div></div>
+        <ul>
+          <li>Designed communication strategies for the Make India Capable program, reaching partners, fellows, and rural youth nationwide.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="hex-badge">vi</div>
+        <div><h3>Senior Tax Analyst</h3><div class="org">Ernst &amp; Young</div><div class="when">2011 – 2016</div></div>
+        <ul>
+          <li>Prepared and reviewed Partnership Federal and state tax returns across India, Argentina, and the USA teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="kicker" style="justify-content:center;"><span class="hexicon"></span>How I Work</div>
+      <h2>One system, four interlocking parts</h2>
+      <p style="margin-left:auto;margin-right:auto;">Each pillar holds up the others — pull one out and the structure weakens. That's the honeycomb principle: individually simple, collectively load-bearing.</p>
+    </div>
+
+    <div class="comb-diagram">
+      <div class="comb-row">
+        <div class="comb-cell"><div class="ci">01</div><h3>GTM Engine</h3><p>Apollo, HubSpot, LinkedIn, Teams &amp; Google Analytics unified into one operating system.</p></div>
+        <div class="comb-cell"><div class="ci">02</div><h3>GTM Playbook</h3><p>Frameworks for ICP, segmentation, positioning, messaging &amp; execution.</p></div>
+      </div>
+      <div class="comb-row offset">
+        <div class="comb-cell comb-center"><div class="ci">The Core</div><h3>Revenue Outcomes</h3><p>Every pillar ties back to pipeline, not just activity.</p></div>
+      </div>
+      <div class="comb-row">
+        <div class="comb-cell"><div class="ci">03</div><h3>Metrics-Driven</h3><p>Outcome-based reporting: pipeline contribution, conversion, ROI.</p></div>
+        <div class="comb-cell"><div class="ci">04</div><h3>Culture-Led Brand</h3><p>Employee engagement that strengthens culture and the employer brand.</p></div>
+      </div>
+    </div>
+    <p class="comb-caption">Like a honeycomb, no single cell carries the system alone — the strength is in how they connect.</p>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="hex-divider"><span></span><span></span><span></span></div>
+    <div class="section-head">
+      <div class="kicker"><span class="hexicon"></span>Foundation</div>
+      <h2>Education &amp; toolkit</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3>Bachelor of Commerce</h3>
+        <div class="org">St. Aloysius College, Mangalore</div>
+        <div class="meta">Leadership Award, 2010–11</div>
+      </div>
+      <div>
+        <div class="org" style="margin-bottom:10px;">Core toolkit</div>
+        <div class="tool-tags">
+          <span class="tool-tag">GTM Systems</span>
+          <span class="tool-tag">Integrated Marketing</span>
+          <span class="tool-tag">Community Building</span>
+          <span class="tool-tag">Digital Ads</span>
+          <span class="tool-tag">Field Marketing</span>
+          <span class="tool-tag">Pipeline Strategy</span>
+          <span class="tool-tag">HubSpot</span>
+          <span class="tool-tag">Apollo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker"><span class="hexicon"></span>Let's Connect</div>
+    <h2>Building a GTM motion from <em>scratch</em>? Let's talk.</h2>
+    <p class="lede">Looking for a marketing leader who builds the system, not just the campaign. Open to senior marketing roles with real ownership.</p>
+    <div class="contact-links">
+      <a href="mailto:sharunshettys@gmail.com">sharunshettys@gmail.com</a>
+      <a href="tel:+918546955644">+91 85469 55644</a>
+      <a href="#">Bengaluru, India</a>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Sharun Shetty</span>
+      <span>Director of Marketing</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
